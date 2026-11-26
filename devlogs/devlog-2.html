@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevLog | Integrating LLMs into Tabletop RPGs</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            900: '#115e59',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0b0f19; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #14b8a6; }
+    </style>
+</head>
+<body class="bg-[#0b0f19] text-slate-100 font-sans selection:bg-teal-500 selection:text-white">
+
+    <!-- Navigation Header -->
+    <nav class="fixed top-0 left-0 w-full z-50 bg-[#0b0f19]/80 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="../index.html" class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-teal-400 to-emerald-400 bg-clip-text text-transparent hover:opacity-80 transition duration-150">
+                        <i class="fa-solid fa-arrow-left text-sm mr-2 text-teal-400"></i> Ben Wright
+                    </a>
+                </div>
+                <!-- Desktop Navigation -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-center space-x-8">
+                        <a href="../index.html#about" class="text-slate-300 hover:text-teal-400 font-medium transition duration-150">About</a>
+                        <a href="../index.html#experience" class="text-slate-300 hover:text-teal-400 font-medium transition duration-150">Experience</a>
+                        <a href="../index.html#msc" class="text-slate-300 hover:text-teal-400 font-medium transition duration-150">MSc Journey</a>
+                        <a href="../index.html#companion" class="text-slate-300 hover:text-red-400 font-medium transition duration-150 flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+                            Healthcare Companion
+                        </a>
+                        <a href="../index.html#projects" class="text-slate-300 hover:text-teal-400 font-medium transition duration-150">Projects</a>
+                        <a href="all-devlogs.html" class="text-slate-300 hover:text-teal-400 font-medium transition duration-150 font-semibold text-teal-400 bg-teal-950/40 px-3 py-1 rounded-full border border-teal-800/50">DevLog</a>
+                        <a href="../index.html#contact" class="bg-gradient-to-r from-teal-500 to-emerald-500 text-slate-900 font-bold px-4 py-2 rounded-lg hover:from-teal-400 hover:to-emerald-400 transition duration-150 shadow-md shadow-teal-500/10">Contact</a>
+                    </div>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" type="button" class="text-slate-400 hover:text-teal-400 focus:outline-none focus:text-teal-400" aria-controls="mobile-menu" aria-expanded="false">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="hidden md:hidden bg-[#0f172a] border-b border-slate-800" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 text-center">
+                <a href="../index.html#about" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-teal-400 hover:bg-slate-800 transition">About</a>
+                <a href="../index.html#experience" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-teal-400 hover:bg-slate-800 transition">Experience</a>
+                <a href="../index.html#msc" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-teal-400 hover:bg-slate-800 transition">MSc Journey</a>
+                <a href="../index.html#companion" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-red-400 hover:bg-slate-800 transition">Healthcare Companion</a>
+                <a href="../index.html#projects" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-teal-400 hover:bg-slate-800 transition">Projects</a>
+                <a href="all-devlogs.html" class="block px-3 py-2 rounded-md text-base font-medium text-teal-400 hover:bg-slate-800 transition">DevLog</a>
+                <a href="../index.html#contact" class="block mx-auto w-11/12 bg-gradient-to-r from-teal-500 to-emerald-500 text-slate-900 font-bold px-4 py-2 rounded-lg transition mt-4">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ARTICLE HEADER -->
+    <section class="relative pt-32 pb-16 overflow-hidden border-b border-slate-800/50">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-teal-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <a href="all-devlogs.html" class="inline-flex items-center gap-2 text-sm text-teal-400 hover:text-teal-300 transition mb-8 font-semibold">
+                <i class="fa-solid fa-arrow-left"></i> Back to DevLog Archive
+            </a>
+            <div class="flex flex-wrap items-center gap-3 mb-6 text-xs">
+                <span class="px-2.5 py-1 rounded-full bg-teal-950/60 border border-teal-900 text-teal-400 font-semibold uppercase">Side Projects</span>
+                <span class="text-slate-500"><i class="fa-regular fa-calendar-days mr-1.5"></i> November 2026</span>
+                <span class="text-slate-500"><i class="fa-regular fa-clock mr-1.5"></i> 3 min read</span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-tight text-slate-100 mb-6">
+                Integrating LLMs into Tabletop RPGs
+            </h1>
+            <p class="text-lg text-slate-400 leading-relaxed">
+                Exploring the intersection of creative storytelling, context aware language models and reliable AI assistance.
+            </p>
+        </div>
+    </section>
+
+    <!-- ARTICLE BODY -->
+    <section class="py-12 bg-[#0b0f19]">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <article class="text-slate-300 text-base sm:text-lg leading-relaxed space-y-8 font-serif">
+                <p>My background in theatre arts and my growing interest in artificial intelligence meet in an unexpected place: tabletop role playing games. Dungeons &amp; Dragons relies on imagination, collaborative storytelling and the ability to respond to unpredictable decisions. That makes it an interesting setting in which to explore large language models (LLMs). This completed personal project was an opportunity to bring those interests together.</p>
+                <h2 class="text-2xl font-bold text-slate-100 mt-12 mb-4 border-b border-slate-800 pb-2">From Creative Storytelling to AI</h2>
+                <p>During my undergraduate degree in Theatre Arts, I developed an appreciation for character, narrative and collaborative creative work. Tabletop role playing games share many of these qualities, but their stories develop through decisions made in real time rather than through a fixed script. An AI assistant offers an interesting way to support that process without taking ownership of the story away from the players.</p>
+                <p>The appeal of this project was not simply generating text. It was exploring how generated content could be relevant to an evolving fictional world, whether through encounter ideas, character interactions or assistance with storytelling.</p>
+                <h2 class="text-2xl font-bold text-slate-100 mt-12 mb-4 border-b border-slate-800 pb-2">Context-Aware Assistance and Encounter Generation</h2>
+                <p>A useful tabletop assistant needs to respond to the situation rather than produce generic fantasy content. For example, a request for an encounter in an abandoned city should account for the setting, the characters and the tone of the campaign. A different group might need a diplomatic encounter rather than combat. These examples illustrate why context matters when working with language models.</p>
+                <p>The project explored creative applications of LLMs, including context-aware assistance, encounter generation and interactive storytelling. These applications raise broader questions about how instructions are expressed and how generated responses can remain relevant as a conversation develops.</p>
+                <h2 class="text-2xl font-bold text-slate-100 mt-12 mb-4 border-b border-slate-800 pb-2">Reliability and the Limits of Generated Content</h2>
+                <p>Language models can produce convincing responses that are inconsistent with earlier information. In a tabletop setting, that might mean inventing a rule, contradicting a character's history or introducing a detail that does not fit the campaign. Although the consequences are generally low stakes, these examples provide an accessible way to think about model reliability.</p>
+                <p>A useful direction for further exploration would be to evaluate responses against a consistent set of scenarios, checking narrative continuity, relevance and adherence to supplied rules. This would help distinguish an entertaining response from a dependable one. Such evaluation is a potential extension, not a claim that formal benchmarking was completed as part of this project.</p>
+                <h2 class="text-2xl font-bold text-slate-100 mt-12 mb-4 border-b border-slate-800 pb-2">Looking Forward</h2>
+                <p>Completing this personal project has given me a creative context for thinking about language model applications alongside my MSc in Data Science and Artificial Intelligence. My current studies are developing the programming and mathematical foundations that will support more systematic experimentation, with Natural Language Processing forming part of my future studies.</p>
+                <p>While my longer term interests include computer vision and model reliability, this project demonstrates why I also find language models interesting: the challenge is not just producing an output, but understanding whether that output is appropriate for the context in which it is used. I look forward to carrying that perspective into future independent projects and academic work.</p>
+                <div class="mt-12 pt-8 border-t border-slate-800">
+                    <p class="font-bold text-slate-100">Ben Wright</p>
+                    <p class="text-xs text-teal-400 uppercase tracking-wide mt-1">MSc Data Science &amp; AI Candidate</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#070b12] py-8 border-t border-slate-900 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4 text-center text-xs text-slate-500">
+            <p>&copy; 2026 Ben Wright. All rights reserved.</p>
+            <div class="flex gap-6">
+                <a href="../index.html#about" class="hover:text-slate-300 transition">About</a>
+                <a href="../index.html#experience" class="hover:text-slate-300 transition">Experience</a>
+                <a href="../index.html#projects" class="hover:text-slate-300 transition">Projects</a>
+                <a href="all-devlogs.html" class="hover:text-slate-300 transition">DevLogs</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Menu Script -->
+    <script>
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>
