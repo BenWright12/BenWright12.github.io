@@ -1,17 +1,24 @@
-# Ben Wright | Data Professional & AI Engineer
+# Ben Wright | MSc Data Science & AI Portfolio
 
-Welcome to the source code repository for my personal portfolio and developer journal! 
+Personal portfolio and developer journal documenting my technical projects, academic progress and research interests.
 
-**[Click here to view my live website.](https://benwright12.github.io)**
+[View live portfolio](https://benwright12.github.io)
 
 ## About This Repository
-This repository hosts the static front-end code for my personal website. It is designed to act as an interactive resume and a central hub for my project DevLogs, specifically tracking the architecture and progress of my flagship project: **The Healthcare Companion - Evie**.
+
+This repository hosts my personal website, including my professional and academic history, applied data science projects, Python applications, AI systems and development journal.
+
+The Healthcare Companion (Evie) remains a conceptual research proposal, not an active implementation.
+
+Currently seeking 2027 internships in Data Science, AI and Machine Learning.
 
 ## Built With
-* **HTML5** for structure and semantic layout
-* **Tailwind CSS** for responsive, dark-mode styling
-* **FontAwesome** for scalable iconography
-* Hosted directly via **GitHub Pages**
 
----
-*Feel free to explore the source code, check out my pinned repositories, or connect with me via [LinkedIn](https://www.linkedin.com/in/benwright213546).*
+- HTML5
+- Tailwind CSS
+- FontAwesome
+- GitHub Pages
+
+## Connect
+
+[GitHub Profile](https://github.com/BenWright12) | [LinkedIn](https://www.linkedin.com/in/benwright213546/)
